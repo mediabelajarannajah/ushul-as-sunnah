@@ -1,1 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ushul as-Sunnah — Imam Ahmad bin Hanbal | Ruwayfi' Academy</title>
+    <!-- Font eksternal opsional untuk estetika tipografi; memiliki fallback lokal yang kokoh -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           1. VARIABEL TEMA & RESET DASAR
+           ===================================================================== */
+        :root {
+            --bg-page: #f5f2eb;
+            --bg-paper: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --accent: #0f5132;
+            --accent-soft: #e8f3ee;
+            --accent-gold: #b45309;
+            --gold-soft: #fef3c7;
+            --border: #e4dfd3;
+            --box-bg: #f9f7f2;
+            --arabic-bg: #fcfbf7;
+            --topbar-bg: rgba(255, 255, 255, 0.94);
+            --shadow-paper: 0 12px 32px -8px rgba(31, 41, 55, 0.08), 0 4px 12px -4px rgba(31, 41, 55, 0.04);
+            --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Times New Roman', serif;
+            --reader-scale: 1;
+        }
 
+        [data-theme="sepia"] {
+            --bg-page: #ede3d1;
+            --bg-paper: #fbf5e8;
+            --text-main: #3b2f2f;
+            --text-muted: #6b584c;
+            --accent: #7c2d12;
+            --accent-soft: #f3e4d2;
+            --accent-gold: #9a3412;
+            --gold-soft: #f5e6cc;
+            --border: #ddd0b7;
+            --box-bg: #f3ead8;
+            --arabic-bg: #f7efe0;
+            --topbar-bg: rgba(251, 245, 232, 0.95);
+            --shadow-paper: 0 12px 32px -8px rgba(59, 47, 47, 0.11), 0 4px 12px -4px rgba(59, 47, 47, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0b1120;
+            --bg-paper: #162032;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #34d399;
+            --accent-soft: #132e2b;
+            --accent-gold: #fbbf24;
+            --gold-soft: #2e2412;
+            --border: #2a374e;
+            --box-bg: #111927;
+            --arabic-bg: #131c2e;
+            --topbar-bg: rgba(22, 32, 50, 0.95);
+            --shadow-paper: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            line-height: 1.85;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================================
+           2. TOPBAR LENGKET & BILAH PROGRES BACA
+           ===================================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--topbar-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-sans);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 3.5px;
+            background-color: var(--border);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+            transition: width 0.12s ease-out;
+        }
+
+        .topbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .brand-title strong {
+            font-size: 0.94rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .brand-title span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .topbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.78rem;
+            border-radius: 0.55rem;
+            border: 1px solid var(--border);
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            min-height: 36px;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn.active {
+            color: #0b1120;
+        }
+
+        .btn-group {
+            display: inline-flex;
+            border-radius: 0.55rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background-color: var(--bg-paper);
+        }
+
+        .btn-group .btn {
+            border: none;
+            border-radius: 0;
+            border-right: 1px solid var(--border);
+            padding: 0.4rem 0.65rem;
+        }
+
+        .btn-group .btn:last-child {
+            border-right: none;
+        }
+
+        .btn-print {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-print:hover {
+            opacity: 0.92;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-print {
+            color: #0b1120;
+        }
+
+        .quick-nav-bar {
+            border-top: 1px solid var(--border);
+            padding: 0.45rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            background-color: var(--box-bg);
+        }
+
+        .quick-pill {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .quick-pill:hover,
+        .quick-pill.active-pill {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* =====================================================================
+           3. LACI DAFTAR ISI (TOC DRAWER) & PENCARIAN
+           ===================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(11, 17, 32, 0.58);
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .drawer-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .toc-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 360px;
+            max-width: 90vw;
+            background-color: var(--bg-paper);
+            border-right: 1px solid var(--border);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            font-family: var(--font-sans);
+            box-shadow: 10px 0 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .toc-drawer.open {
+            transform: translateX(0);
+        }
+
+        .toc-header {
+            padding: 1.05rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--box-bg);
+        }
+
+        .toc-header h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .toc-search-wrap {
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-paper);
+        }
+
+        .toc-search-input {
+            width: 100%;
+            padding: 0.55rem 0.85rem;
+            border-radius: 0.55rem;
+            border: 1px solid var(--border);
+            background-color: var(--box-bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .toc-search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .toc-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .toc-group {
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 0.9rem;
+        }
+
+        .toc-group:last-child {
+            border-bottom: none;
+        }
+
+        .toc-group-title {
+            display: block;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--accent);
+            text-decoration: none;
+            margin-bottom: 0.45rem;
+            line-height: 1.45;
+        }
+
+        .toc-group-title:hover {
+            text-decoration: underline;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding-left: 0.85rem;
+            border-left: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .toc-list a {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.22rem 0;
+            line-height: 1.4;
+            transition: color 0.15s ease;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent);
+        }
+
+        .toc-footer {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background-color: var(--box-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        /* =====================================================================
+           4. KONTAINER UTAMA & KERTAS E-BOOK (.paper-sheet)
+           ===================================================================== */
+        .ebook-container {
+            padding: 1.5rem 1rem 4rem;
+        }
+
+        .paper-sheet {
+            max-width: 820px;
+            margin: 2rem auto;
+            padding: 3rem 3.4rem;
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-paper);
+            font-size: calc(1.06rem * var(--reader-scale));
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+            scroll-margin-top: 6.5rem;
+        }
+
+        /* =====================================================================
+           5. HALAMAN SAMPUL (COVER CARD) & LENCANA STATUS SUMBER DATA
+           ===================================================================== */
+        .cover-card {
+            position: relative;
+            text-align: center;
+            background: radial-gradient(circle at top center, var(--box-bg) 0%, var(--bg-paper) 75%);
+            padding: 3.25rem 2.75rem;
+        }
+
+        .cover-frame {
+            border: 2px double var(--accent-gold);
+            border-radius: 0.85rem;
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            background-color: var(--box-bg);
+            border: 1px solid var(--border);
+            padding: 0.4rem 1.1rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .cover-arabic-ornament {
+            font-family: var(--font-arabic);
+            font-size: calc(2.2rem * var(--reader-scale));
+            color: var(--accent);
+            line-height: 1.7;
+            margin-bottom: 0.65rem;
+        }
+
+        .cover-title {
+            font-family: var(--font-serif);
+            font-size: calc(2.5rem * var(--reader-scale));
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            line-height: 1.25;
+            margin-bottom: 0.65rem;
+        }
+
+        .cover-subtitle {
+            font-family: var(--font-serif);
+            font-size: calc(1.12rem * var(--reader-scale));
+            font-style: italic;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 1.35rem;
+            line-height: 1.6;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            margin-bottom: 1.25rem;
+        }
+
+        .status-pill.fallback {
+            background-color: var(--gold-soft);
+            color: var(--accent-gold);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+
+        .cover-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            margin: 1.25rem auto;
+            color: var(--accent-gold);
+            max-width: 280px;
+        }
+
+        .cover-divider::before,
+        .cover-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
+        }
+
+        .cover-toc-box {
+            text-align: left;
+            background-color: var(--box-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.85rem;
+            padding: 1.45rem 1.65rem;
+            margin-top: 1.75rem;
+        }
+
+        .cover-toc-box h3 {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .cover-toc-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .cover-toc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.82rem 1rem;
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border);
+            border-radius: 0.65rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .cover-toc-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .cover-toc-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .cover-toc-num {
+            color: #0b1120;
+        }
+
+        .cover-toc-info strong {
+            display: block;
+            font-size: 0.97rem;
+            color: var(--accent);
+            line-height: 1.4;
+        }
+
+        .cover-toc-info span {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* =====================================================================
+           6. ELEMEN KONTEN BAB HASIL PARSING (.txt)
+           ===================================================================== */
+        .chapter-header {
+            text-align: center;
+            padding-bottom: 1.65rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .chapter-label {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.45rem;
+        }
+
+        .chapter-title {
+            font-size: calc(1.82rem * var(--reader-scale));
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.35;
+        }
+
+        .h2-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: calc(1.32rem * var(--reader-scale));
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 2.15rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.4;
+            scroll-margin-top: 6.5rem;
+        }
+
+        .h2-section:first-of-type {
+            margin-top: 0.5rem;
+        }
+
+        .h2-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 1.9rem;
+            height: 1.9rem;
+            padding: 0 0.45rem;
+            border-radius: 0.45rem;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .h2-badge {
+            color: #0b1120;
+        }
+
+        .h3-section {
+            font-size: calc(1.12rem * var(--reader-scale));
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-top: 1.5rem;
+            margin-bottom: 0.65rem;
+            line-height: 1.45;
+            scroll-margin-top: 6.5rem;
+        }
+
+        .ebook-p {
+            margin-bottom: 1.05rem;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .ebook-ul,
+        .ebook-ol {
+            margin: 0.75rem 0 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .ebook-ul li,
+        .ebook-ol li {
+            padding-left: 0.25rem;
+        }
+
+        .ebook-ul li::marker,
+        .ebook-ol li::marker {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        /* Blok Teks Arab (ARAB: ...) */
+        .arabic-box {
+            background-color: var(--arabic-bg);
+            border: 1px solid var(--border);
+            border-right: 4px solid var(--accent-gold);
+            border-left: 4px solid var(--accent);
+            border-radius: 0.85rem;
+            padding: 1.35rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            font-size: calc(1.6rem * var(--reader-scale));
+            line-height: 2.2;
+            color: var(--accent);
+            direction: rtl;
+            text-align: right;
+            word-spacing: 2px;
+            margin: 0;
+        }
+
+        /* Kotak Kutipan Dalil / Perkataan Ulama (> ...) */
+        .quote-box {
+            background-color: var(--box-bg);
+            border-left: 4px solid var(--accent);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            border-radius: 0 0.8rem 0.8rem 0;
+            padding: 1.1rem 1.35rem;
+            margin: 1.15rem 0;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.78;
+        }
+
+        /* Kotak Catatan / Faedah (CATATAN: ...) */
+        .note-callout {
+            background-color: var(--gold-soft);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            margin: 1.2rem 0;
+            font-size: calc(0.95rem * var(--reader-scale));
+            color: var(--text-main);
+            line-height: 1.72;
+        }
+
+        .note-callout strong.note-label {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-gold);
+            display: inline-block;
+            margin-right: 0.35rem;
+        }
+
+        /* Navigasi Bawah Tiap Bab */
+        .chapter-footer-nav {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-family: var(--font-sans);
+        }
+
+        /* Kolofon / Penutup */
+        .colophon-box {
+            max-width: 820px;
+            margin: 2rem auto 0;
+            padding: 1.75rem 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            background-color: var(--bg-paper);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .loading-box {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+        }
+
+        .highlight-match {
+            background-color: #fde047;
+            color: #111827;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        /* =====================================================================
+           7. RESPONSIVE (MOBILE & TABLET)
+           ===================================================================== */
+        @media (max-width: 768px) {
+            .paper-sheet {
+                margin: 1.25rem auto;
+                padding: 1.75rem 1.35rem;
+                border-radius: 0.85rem;
+            }
+
+            .cover-card {
+                padding: 1.75rem 1.15rem;
+            }
+
+            .cover-frame {
+                padding: 1.65rem 1.1rem;
+            }
+
+            .cover-title {
+                font-size: calc(1.92rem * var(--reader-scale));
+            }
+
+            .chapter-title {
+                font-size: calc(1.45rem * var(--reader-scale));
+            }
+
+            .arabic-text {
+                font-size: calc(1.38rem * var(--reader-scale));
+                line-height: 2.05;
+            }
+
+            .ebook-p {
+                text-align: left;
+            }
+        }
+
+        /* =====================================================================
+           8. ATURAN CETAK / PDF (@media print)
+           ===================================================================== */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #111827 !important;
+                line-height: 1.7 !important;
+            }
+
+            .topbar,
+            .toc-drawer,
+            .drawer-backdrop,
+            .chapter-footer-nav,
+            .status-pill {
+                display: none !important;
+            }
+
+            .ebook-container {
+                padding: 0 !important;
+            }
+
+            .paper-sheet {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 1.2cm 1.5cm !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .paper-sheet:last-of-type {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+            .arabic-box,
+            .quote-box,
+            .note-callout {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         TOPBAR NAVIGASI LENGKET & BILAH PROGRES BACA
+         ===================================================================== -->
+    <header class="topbar">
+        <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <button type="button" class="btn" id="openTocBtn" aria-label="Buka Daftar Isi">
+                    <span>☰</span>
+                    <span>Daftar Isi</span>
+                </button>
+                <div class="brand-title">
+                    <strong>Ushul as-Sunnah</strong>
+                    <span>Ruwayfi' Academy • Angkatan Kedua</span>
+                </div>
+            </div>
+
+            <div class="topbar-controls">
+                <!-- Pengatur Tema -->
+                <div class="btn-group" role="group" aria-label="Tema Baca">
+                    <button type="button" class="btn active" data-theme-btn="light" onclick="setTheme('light')">Terang</button>
+                    <button type="button" class="btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+                    <button type="button" class="btn" data-theme-btn="dark" onclick="setTheme('dark')">Gelap</button>
+                </div>
+
+                <!-- Pengatur Ukuran Huruf (4 Tingkatan) -->
+                <div class="btn-group" role="group" aria-label="Ukuran Huruf">
+                    <button type="button" class="btn" data-size-btn="0.9" onclick="setFontScale(0.9)" title="Kecil">Kecil</button>
+                    <button type="button" class="btn active" data-size-btn="1" onclick="setFontScale(1)" title="Sedang">Sedang</button>
+                    <button type="button" class="btn" data-size-btn="1.14" onclick="setFontScale(1.14)" title="Besar">Besar</button>
+                    <button type="button" class="btn" data-size-btn="1.28" onclick="setFontScale(1.28)" title="Ekstra Besar">XL</button>
+                </div>
+
+                <!-- Tombol Cetak / PDF -->
+                <button type="button" class="btn btn-print" onclick="window.print()" title="Cetak atau Simpan PDF">
+                    <span>🖨</span>
+                    <span>Cetak / PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigasi Cepat Antar Bab (Diisi Otomatis oleh JavaScript) -->
+        <nav class="quick-nav-bar" id="quickNavBar" aria-label="Navigasi Cepat Bab">
+            <a href="#sampul" class="quick-pill">Sampul</a>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         LACI DAFTAR ISI (TABLE OF CONTENTS) & PENCARIAN
+         ===================================================================== -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+    <aside class="toc-drawer" id="tocDrawer" aria-label="Daftar Isi E-Book">
+        <div class="toc-header">
+            <h2>Daftar Isi Kitab</h2>
+            <button type="button" class="btn" onclick="toggleDrawer(false)" aria-label="Tutup Daftar Isi">✕</button>
+        </div>
+
+        <div class="toc-search-wrap">
+            <input
+                type="search"
+                id="tocSearchInput"
+                class="toc-search-input"
+                placeholder="Cari judul bab atau topik pembahasan..."
+                aria-label="Cari dalam daftar isi"
+            >
+        </div>
+
+        <div class="toc-body" id="tocBody">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Memuat daftar isi...</p>
+        </div>
+
+        <div class="toc-footer">
+            <span>Ruwayfi' Academy</span>
+            <span id="tocChapterCount">0 Bab</span>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         KONTAINER UTAMA E-BOOK
+         ===================================================================== -->
+    <main class="ebook-container">
+
+        <!-- Halaman Sampul -->
+        <section id="sampul" class="paper-sheet cover-card">
+            <div class="cover-frame">
+                <div class="cover-badge">RUWAYFI’ ACADEMY • ANGKATAN KEDUA</div>
+
+                <p class="cover-arabic-ornament" lang="ar" dir="rtl">أُصُوْلُ السُّنَّةِ</p>
+
+                <h1 class="cover-title">USHUL AS-SUNNAH</h1>
+
+                <p class="cover-subtitle">
+                    Karya Al-Imam Abu Abdillah Ahmad bin Muhammad bin Hanbal <em>rahimahullah</em>
+                </p>
+
+                <div class="status-pill" id="sourceStatusBadge">
+                    <span class="status-dot"></span>
+                    <span id="sourceStatusText">Memuat materi kitab...</span>
+                </div>
+
+                <div class="cover-divider" aria-hidden="true"><span>❖</span></div>
+
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; max-width: 560px; margin: 0 auto;">
+                    Kompilasi Transkrip Terstruktur &amp; Sistematis Kajian Pokok-Pokok Akidah Ahlus Sunnah wal Jamaah sebagai Bahan Penyusunan Buku Panduan Studi Akidah.
+                </p>
+
+                <div class="cover-toc-box">
+                    <h3>Daftar Bagian Pembahasan</h3>
+                    <div class="cover-toc-grid" id="coverTocGrid">
+                        <div class="loading-box">Menyusun daftar bagian...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontainer Bab Dinamis -->
+        <div id="chaptersContainer">
+            <section class="paper-sheet">
+                <div class="loading-box">Sedang memuat pembahasan kitab...</div>
+            </section>
+        </div>
+
+        <!-- Kolofon Buku -->
+        <footer class="colophon-box">
+            <p style="text-align: center; margin-bottom: 0.35rem;">
+                Kompilasi Kajian Kitab <strong><em>Ushul as-Sunnah</em></strong> • <strong>Ruwayfi' Academy</strong> (Angkatan Kedua)
+            </p>
+            <p style="text-align: center; font-size: 0.82rem; margin-bottom: 0;" id="colophonSummary">
+                <em>Wallahu a’lam bish-shawab.</em>
+            </p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE: PEMBACA .TXT DINAMIS, PARSER & INTERAKSI UI
+         ===================================================================== -->
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const tocDrawer = document.getElementById('tocDrawer');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+            const openTocBtn = document.getElementById('openTocBtn');
+            const tocBody = document.getElementById('tocBody');
+            const tocSearchInput = document.getElementById('tocSearchInput');
+            const tocChapterCount = document.getElementById('tocChapterCount');
+            const quickNavBar = document.getElementById('quickNavBar');
+            const coverTocGrid = document.getElementById('coverTocGrid');
+            const chaptersContainer = document.getElementById('chaptersContainer');
+            const sourceStatusBadge = document.getElementById('sourceStatusBadge');
+            const sourceStatusText = document.getElementById('sourceStatusText');
+            const colophonSummary = document.getElementById('colophonSummary');
+            const progressBar = document.getElementById('progressBar');
+
+            // =================================================================
+            // DATA FALLBACK BAWAAN (BAB 1, BAB 2, BAB 3)
+            // Digunakan otomatis jika folder 'bab/' tidak ditemukan (pratinjau/lokal)
+            // =================================================================
+            const FALLBACK_CHAPTERS = [
+                {
+                    filename: 'bab-01.txt',
+                    raw: `JUDUL: Mengenal Kitab Ushul as-Sunnah dan Biografi Singkat Imam Ahmad bin Hanbal
+SUBJUDUL: Bagian 1 • Pertemuan Pertama • Ruwayfi' Academy
+
+## Mukadimah
+
+ARAB: بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ. اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَرْسَلَ رَسُوْلَهُ بِالْهُدَى وَدِيْنِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّيْنِ كُلِّهِ وَلَوْ كَرِهَ الْكَافِرُوْنَ. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ تَسْلِيْمًا كَثِيْرًا. أَمَّا بَعْدُ.
+
+Para peserta **Ruwayfi' Academy** yang semoga dirahmati Allah. Pada program kajian kita kali ini dan insyaallah ke depannya, kita akan membedah sebuah kitab yang sangat agung dan penting dalam agama Islam. Kitab ini merangkum pokok-pokok akidah Islam yang wajib kita yakini dan amalkan dalam beragama.
+
+Kitab yang kita bahas ini adalah karya **Al-Imam Ahmad bin Hanbal** *rahimahullah* yang berjudul ***Ushul as-Sunnah***.
+
+## A. Mengenal Kitab Ushul as-Sunnah
+
+Secara fisik, kitab *Ushul as-Sunnah* berbentuk *kutayyib* (risalah kecil) yang hanya terdiri dari beberapa halaman saja. Hal ini karena Imam Ahmad menyusunnya dalam bentuk rangkuman poin-poin ringkas mengenai akidah Ahlus Sunnah wal Jamaah yang disarikan langsung dari Al-Qur'an dan As-Sunnah. Jumlah keseluruhan poin pokok agama yang beliau kumpulkan di dalamnya berkisar **delapan puluhan poin**.
+
+Di dalamnya termaktub prinsip-prinsip mendasar seperti iman kepada Allah, iman kepada perkara gaib, takdir, timbangan amal (*al-mizan*), jembatan (*ash-shirath*), serta sikap terhadap para sahabat Nabi ﷺ.
+
+### Perhatian Para Ulama Terhadap Kitab Ini
+
+Meskipun ringkas, *matan* (teks inti) *Ushul as-Sunnah* sangat masyhur dan menjadi rujukan utama para ulama serta kaum muslimin dari masa ke masa dalam memahami akidah mazhab salaf. Tingginya kedudukan risalah ini terbukti dari banyaknya ulama yang memberikan penjelasan (*syarah*) atasnya, baik secara ringkas (*mukhtasharat*) maupun panjang lebar (*muthawwalat*).
+
+Di antara ulama kontemporer yang mensyarah kitab ini adalah:
+- **Syaikh Rabi' bin Hadi al-Madkhali** *hafizhahullah*
+- **Syaikh Shalih as-Suhaimi** *hafizhahullah*
+- **Syaikh Muhammad bin Khalifah at-Tamimi** *hafizhahullah*, serta para ulama lainnya.
+
+## B. Selayang Pandang Riwayat Hidup Imam Ahmad Rahimahullah
+
+Tidak lengkap rasanya mempelajari sebuah karya ilmiah tanpa mengenal sosok penulisnya. Imam Ahmad bin Hanbal adalah salah seorang imam besar dari kalangan Ahlus Sunnah wal Jamaah. Beliau dikenal luas sebagai imam dalam bidang hadis sekaligus pakar fikih yang menjadi pendiri mazhab Hanbali.
+
+### 1. Kelahiran dan Masa Kecil
+
+- **Kelahiran:** Beliau lahir di Kota Baghdad pada tahun **164 Hijriah**.
+- **Masa Kecil:** Sejak kecil beliau sudah menjadi anak yatim karena ayahandanya wafat, sehingga beliau diasuh dan dididik langsung oleh ibundanya. Sejak usia belia, Imam Ahmad telah menunjukkan kecintaan yang luar biasa terhadap ilmu agama, rajin mencari hadis, serta tumbuh sebagai pribadi yang menjaga kehormatan diri dan tidak mau meminta-minta kepada manusia.
+
+CATATAN: Dalam rekaman audio sempat terucap angka tahun 240; tahun kelahiran beliau yang masyhur dalam literatur sejarah adalah **164 Hijriah**, sedangkan wafat beliau pada tahun **241 Hijriah**.
+
+### 2. Perjalanan Menuntut Ilmu (Rihlah Ilmiyah) dan Guru-Guru Beliau
+
+Untuk mengumpulkan hadis Nabi ﷺ, Imam Ahmad melakukan perjalanan panjang ke berbagai negeri pusat ilmu, di antaranya **Haramain** (Makkah dan Madinah), **Bashrah** dan **Kufah** (Irak), **Yaman**, serta **Syam**.
+
+Beliau menimba ilmu dari jajaran ulama terkemuka pada zamannya, antara lain:
+- **Imam Asy-Syafi'i** *rahimahullah* (Imam Ahmad berguru kepadanya, dan keduanya saling memuliakan).
+- **Sufyan bin 'Uyainah** *rahimahullah*.
+- **Abdurrazzaq ash-Shan'ani** *rahimahullah* (di Yaman).
+- **Waki' bin al-Jarrah** *rahimahullah* (yang juga merupakan guru Imam Asy-Syafi'i).
+- **Yahya bin Sa'id al-Qaththan** *rahimahullah*.
+- **Husyaim bin Basyir** *rahimahullah*.
+
+Hasil ketekunan beliau dalam mengumpulkan hadis terabadikan dalam kitab monumental beliau, ***Al-Musnad*** (*Musnad Ahmad*), yang berjumlah puluhan jilid. Ini menjadi bukti nyata betapa besar kecintaan beliau terhadap sunnah Rasulullah ﷺ.
+
+### 3. Persaksian Imam Asy-Syafi'i
+
+Keilmuan dan ketakwaan Imam Ahmad mendapat pengakuan langsung dari gurunya, Imam Asy-Syafi'i. Ketika hendak meninggalkan Baghdad menuju Mesir, Imam Asy-Syafi'i berkata:
+
+> "Aku keluar dari Baghdad dan tidaklah aku tinggalkan di dalamnya seseorang yang lebih wara', lebih bertakwa, dan lebih fakih (paham agama) daripada Ahmad bin Hanbal."
+
+## C. Keutamaan Akhlak dan Adab Imam Ahmad
+
+Dalam menuntut ilmu, kita tidak hanya mengambil hafalan dan pemahaman dari seorang guru, tetapi juga meneladani adab dan akhlaknya. Di antara akhlak mulia Imam Ahmad yang dinukil para ulama adalah:
+
+### 1. Sangat Tawaduk (Rendah Hati)
+Meskipun telah mencapai derajat *Imam Mujtahid* dan hafal ratusan ribu hadis, beliau tidak pernah menjadikan ilmu sebagai alat untuk menyombongkan diri. Beliau memahami sabda Nabi ﷺ bahwa tidak akan masuk surga orang yang di dalam hatinya terdapat kesombongan walau seberat biji sawi (*dzarrah*), yakni sikap menolak kebenaran (*batharul haq*) dan merendahkan manusia (*ghamthun nas*).
+
+### 2. Sangat Mencintai Orang-Orang Miskin
+Al-Marwazi menceritakan: *"Kana Ahmad yuhibbul fuqara’"* (Imam Ahmad sangat mencintai kaum fakir miskin). Al-Marwazi juga menuturkan bahwa ia tidak pernah melihat kaum miskin lebih dimuliakan daripada ketika mereka berada di majelis Imam Ahmad. Beliau tidak membeda-bedakan perlakuan antara orang kaya dan orang lemah.
+
+### 3. Sangat Wara' dalam Mencari Rezeki
+Sifat *wara'* adalah kehati-hatian ekstra dalam menjaga diri dari perkara yang syubhat maupun yang kurang bermanfaat. Ketika menuntut ilmu ke Shan'a (Yaman), Imam Ahmad sempat kehabisan bekal dan mengalami kesulitan ekonomi. Guru beliau, Abdurrazzaq ash-Shan'ani, menawarkan bantuan uang, namun Imam Ahmad menolaknya secara halus dan memilih bekerja keras dengan tangannya sendiri untuk memenuhi kebutuhannya.
+
+### 4. Teguh dan Sabar Menghadapi Ujian (Fitnah Khalqil Qur'an)
+Beliau dikenal sangat sabar dan teguh membela akidah Ahlus Sunnah ketika diuji pada masa kekhalifahan yang memaksakan keyakinan menyimpang bahwa Al-Qur'an adalah makhluk. Imam Ahmad tetap teguh berpegang pada akidah yang hak—bahwa Al-Qur'an adalah *Kalamullah* (firman Allah) dan bukan makhluk—meskipun harus menghadapi penjara dan siksaan berat dari penguasa saat itu.
+
+### 5. Sangat Mengagungkan Al-Qur'an dan Sunnah (Anti-Taklid Buta)
+Beliau mendidik murid-muridnya agar selalu merujuk pada dalil yang sahih, bukan bertaklid buta kepada tokoh. Beliau berpesan:
+
+ARAB: لَا تُقَلِّدْنِيْ، وَلَا تُقَلِّدْ مَالِكًا، وَلَا الشَّافِعِيَّ، وَلَا الْأَوْزَاعِيَّ، وَلَا الثَّوْرِيَّ، وَخُذْ مِنْ حَيْثُ أَخَذُوْا
+
+> "Janganlah engkau bertaklid kepadaku, jangan pula bertaklid kepada Malik, Asy-Syafi'i, Al-Auza'i, maupun Ats-Tsauri. Akan tetapi, ambillah dari sumber tempat mereka mengambil (yakni Al-Qur'an dan As-Sunnah)."
+
+## D. Wafatnya Imam Ahmad Rahimahullah
+
+Imam Ahmad bin Hanbal wafat di Kota Baghdad pada hari **Jumat, 12 Rabiul Awal tahun 241 Hijriah**. Imam Adz-Dzahabi menukil berbagai riwayat yang menggambarkan betapa luar biasanya jumlah kaum muslimin yang menghadiri prosesi pemakaman beliau—sebuah tanda kecintaan umat kepada ulama yang ikhlas membela sunnah.
+
+Semoga Allah *Subhanahu wa Ta'ala* merahmati Imam Ahmad bin Hanbal dan melimpahkan keberkahan kepada kita semua di **Ruwayfi' Academy** untuk terus istikamah menuntut ilmu hingga akhir kitab ini.`
+                },
+                {
+                    filename: 'bab-02.txt',
+                    raw: `JUDUL: Makna Ushul & As-Sunnah serta Peta Besar Pembahasan Kitab
+SUBJUDUL: Bagian 2 • Pertemuan Kedua • Ruwayfi' Academy
+
+## Mukadimah
+
+ARAB: بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ. اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَرْسَلَ رَسُوْلَهُ بِالْهُدَى وَدِيْنِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّيْنِ كُلِّهِ وَلَوْ كَرِهَ الْكَافِرُوْنَ. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ تَسْلِيْمًا كَثِيْرًا. أَمَّا بَعْدُ.
+
+Para peserta **Ruwayfi' Academy** angkatan kedua yang semoga dirahmati Allah. Pada kesempatan kali ini, kita melanjutkan pembahasan kitab ***Ushul as-Sunnah*** karya **Imam Ahmad bin Hanbal** *rahimahullah* dengan membedah makna dari dua kata kunci yang menjadi judul kitab ini—yakni *Ushul* dan *As-Sunnah*—serta memetakan garis besar poin-poin akidah yang dirangkum oleh Imam Ahmad di dalamnya.
+
+## A. Definisi Ushul dan As-Sunnah
+
+### 1. Makna Kata Ushul (الأُصُوْل)
+
+- **Secara Bahasa:** Kata *ushul* merupakan bentuk jamak (*plural*) dari kata tunggal (*mufrad*) ***ashlun*** (الأَصْلُ), yang bermakna dasar, fondasi, atau pokok.
+- **Secara Istilah:** *Ashlun* didefinisikan oleh para ulama dengan kaidah:
+
+ARAB: مَا يُبْنَى عَلَيْهِ غَيْرُهُ
+
+> "Ma yubna ‘alaihi ghairuhu — Sesuatu yang menjadi pijakan atau fondasi bagi hal lain untuk dapat berdiri tegak di atasnya."
+
+### 2. Makna Kata As-Sunnah (السُّنَّة)
+
+- **Secara Bahasa:** *As-Sunnah* bermakna *ath-thariqah* (الطَّرِيْقَةُ), yang artinya jalan atau metode yang ditempuh.
+- **Secara Istilah:** Pemaknaan kata *as-sunnah* berbeda-beda bergantung pada disiplin ilmu para ulama yang menggunakannya:
+
+1. **Menurut Ahli Fikih (*Fuqaha*):** Sunnah adalah lawan dari wajib, yakni amalan yang apabila dikerjakan mendapat pahala dan apabila ditinggalkan tidak berdosa.
+2. **Menurut Ahli Ushul Fikih (*Ushuliyyun*):** Sunnah adalah salah satu sumber dalil syariat (setelah Al-Qur'an) yang menjadi landasan hukum bagi perkara-perkara cabang (*furu'*).
+3. **Menurut Ahli Hadis (*Muhadditsin*):** Sunnah mencakup segala sesuatu yang disandarkan kepada Nabi Muhammad ﷺ (*marfu'*), dengan kaidah:
+
+ARAB: كُلُّ قَوْلٍ أَوْ فِعْلٍ أَوْ تَقْرِيْرٍ مِنَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ
+
+> "Kullu qaulin au fi‘lin au taqririn minan-Nabi shallallahu ‘alaihi wa sallam — Setiap perkataan, perbuatan, maupun ketetapan (persetujuan) yang berasal dari Nabi ﷺ."
+
+4. **Menurut Ahli Akidah (*Ahlul ‘Aqidah* / *Ahlud-Din*):** Dalam pembahasan agama secara umum, *as-sunnah* bermakna **akidah** atau keyakinan yang murni. Oleh karena itu, banyak ulama salaf menamai kitab-kitab akidah mereka dengan kata *As-Sunnah*, seperti *Ushul as-Sunnah* karya Imam Ahmad bin Hanbal, *Syarhus Sunnah* karya Imam Al-Muzani, *Syarhus Sunnah* karya Imam Al-Barbahari, serta *As-Sunnah* karya Abdullah bin Ahmad bin Hanbal (putra Imam Ahmad).
+
+### 3. Kesimpulan Makna Ushul as-Sunnah
+
+CATATAN: Dari beragam definisi di atas, makna *as-sunnah* yang dimaksud dalam judul kitab ini adalah makna menurut para ulama akidah. Dengan demikian, ***Ushul as-Sunnah*** berarti **pokok-pokok atau fondasi utama dalam akidah Islam** yang menjadi landasan bagi tegaknya seluruh amalan seorang hamba.
+
+## B. Peta Besar Pembahasan Kitab Ushul as-Sunnah
+
+Sebelum memasuki syarah (penjelasan) per poin secara mendalam, berikut adalah gambaran umum mengenai enam tema pokok yang disusun oleh Imam Ahmad di dalam kitab ini agar proses belajar kita terarah dan sistematis:
+
+### 1. Manhaj (Metode) dalam Beragama
+- Kewajiban berpegang teguh pada pemahaman para sahabat Nabi ﷺ dalam menjalankan agama.
+- Perintah meninggalkan segala bentuk perkara baru dalam agama (*bid'ah*), baik itu *bid'ah i'tiqadiyah* (keyakinan), *bid'ah qauliyah* (ucapan), maupun *bid'ah ‘amaliyah* (perbuatan), serta menjauhi hawa nafsu.
+- Larangan melakukan perdebatan (*jidal*), pertikaian, dan duduk bersama para pengusung kesesatan dalam urusan agama.
+
+### 2. Kedudukan As-Sunnah dan Metode Memahami Dalil
+- Penegasan otoritas hadis Nabi ﷺ sebagai penafsir Al-Qur'an dan sumber penetapan hukum, akidah, serta amalan.
+- Metode berinteraksi (*muamalah*) dengan dalil-dalil Al-Qur'an dan As-Sunnah, yakni menerimanya dengan ketundukan penuh tanpa mempertentangkannya dengan akal atau analogi (*qiyas*) yang rusak agar tercapai pemahaman yang lurus.
+
+### 3. Pokok-Pokok Keimanan (Arkanul Iman dan Perkara Gaib)
+- **Iman kepada Takdir:** Mengimani takdir yang baik maupun yang buruk.
+- **Sifat-Sifat Allah dan Al-Qur'an:** Mengimani hadis-hadis tentang sifat Allah, keyakinan bahwa Al-Qur'an adalah *Kalamullah* (firman Allah) dan bukan makhluk, serta keyakinan bahwa kaum mukminin akan melihat Allah (*ru'yatullah*) pada hari kiamat.
+- **Peristiwa Hari Akhir:** Mengimani adanya timbangan amal (*al-mizan*), azab kubur, syafaat Nabi ﷺ, keluarnya para pelaku dosa besar dari kalangan ahli tauhid dari neraka, serta kemunculan Dajjal.
+
+### 4. Hakikat Iman dan Hukum Meninggalkan Salat
+- Definisi iman menurut Ahlus Sunnah wal Jamaah (keyakinan dalam hati, ucapan dengan lisan, dan amalan dengan anggota badan, yang dapat bertambah dan berkurang).
+- Pembahasan hukum bagi orang yang meninggalkan salat.
+
+### 5. Sikap Terhadap Para Sahabat Nabi ﷺ
+- Kewajiban mencintai seluruh sahabat Nabi ﷺ, meyakini keutamaan mereka di atas umat setelahnya, serta menahan lisan dari membicarakan perselisihan yang terjadi di antara mereka.
+- Larangan memastikan seseorang masuk surga atau neraka secara spesifik (*ta'yin*), kecuali bagi mereka yang telah ditetapkan oleh nas Al-Qur'an dan hadis (seperti sepuluh sahabat yang dijamin masuk surga).
+
+### 6. Prinsip Kepemimpinan (Imamah) dan Muamalah Sosial
+- Kewajiban mendengar dan taat kepada pemimpin kaum muslimin (baik yang adil maupun yang zalim dalam perkara yang bukan maksiat), serta haramnya memberontak (*khuruj*) terhadap penguasa yang sah.
+- Tetap melaksanakan salat Jumat, salat Id, dan jihad bersama pemimpin kaum muslimin.
+- Sikap Ahlus Sunnah terhadap kaum muslimin pelaku dosa besar: tidak mengafirkan mereka selama tidak melakukan pembatal keislaman, serta tetap mendoakan dan menyalatkan jenazah mereka.`
+                },
+                {
+                    filename: 'bab-03.txt',
+                    raw: `JUDUL: Sanad Kitab Ushul as-Sunnah dan Poin Pertama — Berpegang Teguh pada Ajaran Para Sahabat
+SUBJUDUL: Bagian 3 • Pertemuan Ketiga • Ruwayfi' Academy
+
+## Mukadimah
+
+ARAB: بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ. اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَرْسَلَ رَسُوْلَهُ بِالْهُدَى وَدِيْنِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّيْنِ كُلِّهِ وَكَفَى بِاللهِ شَهِيْدًا. أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ تَسْلِيْمًا كَثِيْرًا. أَمَّا بَعْدُ.
+
+Kita melanjutkan kembali pembahasan dari kitab ***Ushul as-Sunnah*** karya **Al-Imam Ahmad** *rahimahullahu ta'ala*. Setelah pada pertemuan sebelumnya kita menjelaskan secara global isi dari poin-poin akidah yang dikumpulkan oleh Imam Ahmad di dalam risalah ini, kini kita akan mulai memasuki rincian pembahasan poin demi poin. Namun sebelumnya, kita awali dengan membacakan **sanad** dari kitab ini.
+
+## A. Pentingnya Sanad dan Rangkaian Sanad Kitab Ushul as-Sunnah
+
+Dalam tradisi keilmuan Islam, bagian penting dari periwayatan ilmu adalah adanya **sanad**. Secara sederhana, sanad adalah rangkaian atau silsilah pengabaran dari seseorang kepada orang berikutnya hingga bersambung kepada penulis atau penutur aslinya—misalnya penutur menyampaikan kepada A, A kepada B, B kepada C, C kepada D, dan seterusnya lintas generasi dan waktu. Sanad menjaga ketersambungan informasi ilmiah dari sumbernya kepada para penerimanya.
+
+*Alhamdulillah*, kitab *Ushul as-Sunnah* memiliki jalur sanad periwayatan yang bersambung hingga kepada Imam Ahmad bin Hanbal *rahimahullah*, sebagaimana yang dibacakan berurutan berikut ini:
+
+1. **Syaikh Al-Imam Abu Al-Muzhaffar Abdul Malik bin Ali bin Muhammad Al-Hamdani** *rahimahullah*.
+2. Beliau meriwayatkan dari **Syaikh Abu Abdillah Yahya bin Abi Al-Hasan Ibn Al-Banna** *rahimahullah*.
+3. Yahya bin Al-Banna berkata bahwa ayahandanya, **Abu Ali Al-Hasan bin Ahmad bin Abdillah Ibn Al-Banna**, telah mengabarkan kepadanya.
+4. Beliau meriwayatkan dari **Abu Al-Husain Ali bin Muhammad bin Abdillah bin Bisyran Al-Mu'addal** *rahimahullah*.
+5. Beliau meriwayatkan dari **Utsman bin Ahmad bin As-Sammak** *rahimahullah*.
+6. Beliau meriwayatkan dari **Abu Muhammad Al-Hasan bin Abdil Wahhab bin Abi Al-'Anbar** *rahimahullah*, melalui pembacaan kitab di hadapan mereka (*qira'ah*) pada bulan **Rabiul Awal tahun 293 Hijriah**.
+7. Beliau meriwayatkan dari **Abu Ja'far Muhammad bin Sulaiman Al-Minqari Al-Mishri** *rahimahullah*.
+8. Beliau meriwayatkan dari **'Abdus bin Malik Al-'Aththar** *rahimahullah*.
+9. Beliau berkata bahwa beliau mendengar **Al-Imam Abu Abdillah Ahmad bin Muhammad bin Hanbal** *rahimahullah* bertutur menyampaikan pokok-pokok akidah ini.
+
+## B. Pembukaan Matan dan Poin Pertama: Berpegang Teguh dengan Ajaran Para Sahabat
+
+Imam Ahmad *rahimahullah* membuka rangkaian pokok-pokok akidah beliau dengan meletakkan prinsip berpegang teguh kepada ajaran para sahabat Nabi ﷺ di urutan yang paling pertama:
+
+ARAB: أُصُوْلُ السُّنَّةِ عِنْدَنَا: التَّمَسُّكُ بِمَا كَانَ عَلَيْهِ أَصْحَابُ رَسُوْلِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ
+
+> "Ushulus Sunnati ‘indana at-tamassuku bima kana ‘alaihi ashhabu Rasulillahi shallallahu ‘alaihi wa sallam — Pokok-pokok As-Sunnah menurut kami adalah berpegang teguh dengan apa yang dahulu para sahabat Rasulullah ﷺ berada di atasnya."
+
+Makna berpegang teguh dengan apa yang datang dari para sahabat Nabi ﷺ adalah **menjadikan pemahaman, keyakinan, perkataan, dan jalan beragama para sahabat sebagai tolok ukur (standar rujukan) dalam memahami dan mengamalkan agama Islam**.
+
+## C. Mengapa Para Sahabat Dijadikan Tolok Ukur?
+
+Muncul sebuah pertanyaan mendasar: **mengapa pemahaman para sahabat dijadikan tolok ukur dalam beragama?** Jawabannya adalah karena **para sahabat merupakan generasi yang paling memahami wahyu setelah Rasulullah ﷺ**.
+
+1. **Menyaksikan langsung turunnya wahyu dan mengetahui asbabun nuzul:** Mereka melihat secara langsung proses turunnya ayat-ayat Al-Qur'an melalui perantara Malaikat Jibril kepada Nabi ﷺ serta mengetahui sebab-sebab turunnya ayat tersebut.
+2. **Mendengar langsung penjelasan lisan Rasulullah ﷺ:** Mereka menerima penafsiran, rincian hukum, dan sabda-sabda Nabi ﷺ secara langsung dari lisan beliau tanpa perantara.
+3. **Menyaksikan secara nyata praktik ibadah dan sikap beliau:** Mereka melihat langsung bagaimana Rasulullah ﷺ mengamalkan agama dalam keseharian—bagaimana beliau salat, bersikap, memutuskan perkara, dan menerapkan hukum syariat.
+4. **Menjadi generasi pertama yang menerima risalah secara murni:** Agama Islam dibawa oleh Rasulullah ﷺ dan disampaikan pertama kali kepada mereka, sehingga merekalah generasi yang paling mengerti dan paling lurus pemahamannya terhadap ajaran agama ini.
+
+## D. Dalil-Dalil Al-Qur'an Tentang Kewajiban Mengikuti Jalan Para Sahabat
+
+Kewajiban mengikuti jalan dan pemahaman orang-orang beriman—yang merupakan generasi para sahabat Nabi ﷺ—ditegaskan oleh Allah *Subhanahu wa Ta'ala* di dalam Al-Qur'an, di antaranya melalui dua dalil utama berikut:
+
+### 1. Dalil Pertama: Surah An-Nisa' Ayat 115
+
+ARAB: وَمَنْ يُشَاقِقِ الرَّسُوْلَ مِنْ بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَى وَيَتَّبِعْ غَيْرَ سَبِيْلِ الْمُؤْمِنِيْنَ نُوَلِّهِ مَا تَوَلَّى وَنُصْلِهِ جَهَنَّمَ وَسَاءَتْ مَصِيْرًا
+
+> "Dan barang siapa yang menentang Rasul setelah jelas baginya petunjuk, dan mengikuti jalan yang bukan jalan orang-orang mukmin, Kami biarkan dia berkuasa terhadap kesesatan yang telah dikuasainya itu dan Kami masukkan dia ke dalam neraka Jahannam, dan Jahannam itu seburuk-buruk tempat kembali." (QS. An-Nisa': 115)
+
+**Titik Pendalilan (*Wajhud Dilalah*):** Ayat ini menunjukkan ancaman keras bagi siapa saja yang menyelisihi jalan orang-orang beriman, sehingga wajib hukumnya mengikuti jalan mereka. Sebagian ulama ahli tafsir (*mufassirin*) menjelaskan bahwa jalan orang-orang beriman di sini adalah **jalannya para sahabat Nabi ﷺ**, karena merekalah generasi yang beriman dengan keimanan yang benar dan mendapatkan pembenaran langsung dari Allah di dalam Al-Qur'an.
+
+### 2. Dalil Kedua: Surah At-Taubah Ayat 100
+
+ARAB: وَالسَّابِقُوْنَ الْأَوَّلُوْنَ مِنَ الْمُهَاجِرِيْنَ وَالْأَنْصَارِ وَالَّذِيْنَ اتَّبَعُوْهُمْ بِإِحْسَانٍ رَّضِيَ اللهُ عَنْهُمْ وَرَضُوْا عَنْهُ
+
+> "Orang-orang yang terdahulu lagi yang pertama-tama (masuk Islam) di antara orang-orang Muhajirin dan Anshar serta orang-orang yang mengikuti mereka dengan baik, Allah rida kepada mereka dan mereka pun rida kepada Allah." (QS. At-Taubah: 100)
+
+**Titik Pendalilan (*Wajhud Dilalah*):** Dalam ayat ini terdapat pujian dan keridaan Allah *Subhanahu wa Ta'ala* kepada kaum Muhajirin dan orang-orang yang pertama kali masuk Islam dari kalangan Anshar, serta pujian bagi generasi setelah mereka yang mengikuti jejak mereka dengan baik (*bi ihsan*). Hal ini menunjukkan bahwa meniti jalan dan pemahaman para sahabat merupakan tolok ukur kebenaran dalam mengamalkan ajaran yang dibawa oleh Nabi ﷺ.
+
+Demikian pembahasan yang dapat kita sampaikan pada kesempatan ini, dan insyaallah penjelasan poin-poin selanjutnya akan kita lanjutkan pada pertemuan berikutnya.`
+                }
+            ];
+
+            let loadedChapters = [];
+
+            // =================================================================
+            // 1. HELPER ESCAPE HTML & FORMAT INLINE (**tebal**, *miring*)
+            // =================================================================
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatInlineText(rawText) {
+                let safe = escapeHtml(rawText);
+                // ***tebal miring***
+                safe = safe.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+                // **tebal**
+                safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                // *miring*
+                safe = safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
+                return safe;
+            }
+
+            // =================================================================
+            // 2. PARSER FILE .TXT KE OBJEK BAB & ELEMEN HTML TERSTRUKTUR
+            // =================================================================
+            function parseChapterTxt(rawText, chapterIndex, filename) {
+                const lines = rawText.replace(/\r\n/g, '\n').split('\n');
+                const chapterId = 'bab-' + (chapterIndex + 1);
+                let title = 'Bagian ' + (chapterIndex + 1);
+                let subtitle = 'Pertemuan Ke-' + (chapterIndex + 1);
+                const subheadings = [];
+                const blocks = [];
+
+                let listType = null; // 'ul' | 'ol'
+                let listItems = [];
+                let h2Counter = 0;
+
+                function flushList() {
+                    if (listType && listItems.length > 0) {
+                        const tag = listType === 'ol' ? 'ol' : 'ul';
+                        const cls = listType === 'ol' ? 'ebook-ol' : 'ebook-ul';
+                        const itemsHtml = listItems.map(item => `<li>${formatInlineText(item)}</li>`).join('');
+                        blocks.push(`<${tag} class="${cls}">${itemsHtml}</${tag}>`);
+                    }
+                    listType = null;
+                    listItems = [];
+                }
+
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i].trim();
+
+                    if (!line) {
+                        flushList();
+                        continue;
+                    }
+
+                    // Metadata JUDUL:
+                    if (line.startsWith('JUDUL:')) {
+                        flushList();
+                        title = line.slice(6).trim() || title;
+                        continue;
+                    }
+
+                    // Metadata SUBJUDUL:
+                    if (line.startsWith('SUBJUDUL:')) {
+                        flushList();
+                        subtitle = line.slice(9).trim() || subtitle;
+                        continue;
+                    }
+
+                    // Sub-bab tingkat 1 (## ...) -> otomatis masuk Daftar Isi
+                    if (line.startsWith('## ')) {
+                        flushList();
+                        h2Counter++;
+                        const headingText = line.slice(3).trim();
+                        const subId = `${chapterId}-sub-${h2Counter}`;
+                        subheadings.push({ id: subId, text: headingText, level: 2 });
+
+                        // Ambil badge huruf/angka depan jika ada (misal "A.", "B.") atau simbol
+                        const prefixMatch = headingText.match(/^([A-Z0-9]+)\.\s+(.*)$/);
+                        const badgeText = prefixMatch ? prefixMatch[1] : '۞';
+                        const cleanHeading = prefixMatch ? prefixMatch[2] : headingText;
+
+                        blocks.push(
+                            `<h3 id="${subId}" class="h2-section">` +
+                            `<span class="h2-badge">${escapeHtml(badgeText)}</span>` +
+                            `<span>${formatInlineText(cleanHeading)}</span>` +
+                            `</h3>`
+                        );
+                        continue;
+                    }
+
+                    // Sub-bab tingkat 2 (### ...)
+                    if (line.startsWith('### ')) {
+                        flushList();
+                        h2Counter++;
+                        const headingText = line.slice(4).trim();
+                        const subId = `${chapterId}-sub-${h2Counter}`;
+                        subheadings.push({ id: subId, text: headingText, level: 3 });
+                        blocks.push(`<h4 id="${subId}" class="h3-section">${formatInlineText(headingText)}</h4>`);
+                        continue;
+                    }
+
+                    // Blok Teks Arab (ARAB: ...)
+                    if (line.startsWith('ARAB:')) {
+                        flushList();
+                        const arabicContent = line.slice(5).trim();
+                        blocks.push(
+                            `<div class="arabic-box">` +
+                            `<p class="arabic-text" lang="ar" dir="rtl">${escapeHtml(arabicContent)}</p>` +
+                            `</div>`
+                        );
+                        continue;
+                    }
+
+                    // Blok Kutipan Dalil / Ulama (> ...)
+                    if (line.startsWith('> ')) {
+                        flushList();
+                        const quoteContent = line.slice(2).trim();
+                        blocks.push(`<blockquote class="quote-box">${formatInlineText(quoteContent)}</blockquote>`);
+                        continue;
+                    }
+
+                    // Blok Catatan Penting (CATATAN: ...)
+                    if (line.startsWith('CATATAN:')) {
+                        flushList();
+                        const noteContent = line.slice(8).trim();
+                        blocks.push(
+                            `<div class="note-callout">` +
+                            `<strong class="note-label">Catatan:</strong> ${formatInlineText(noteContent)}` +
+                            `</div>`
+                        );
+                        continue;
+                    }
+
+                    // Daftar Poin (- ...)
+                    if (line.startsWith('- ')) {
+                        if (listType !== 'ul') {
+                            flushList();
+                            listType = 'ul';
+                        }
+                        listItems.push(line.slice(2).trim());
+                        continue;
+                    }
+
+                    // Daftar Bernomor (1. ...)
+                    const olMatch = line.match(/^\d+\.\s+(.*)$/);
+                    if (olMatch) {
+                        if (listType !== 'ol') {
+                            flushList();
+                            listType = 'ol';
+                        }
+                        listItems.push(olMatch[1].trim());
+                        continue;
+                    }
+
+                    // Paragraf biasa
+                    flushList();
+                    blocks.push(`<p class="ebook-p">${formatInlineText(line)}</p>`);
+                }
+
+                flushList();
+
+                return {
+                    id: chapterId,
+                    index: chapterIndex,
+                    filename: filename,
+                    title: title,
+                    subtitle: subtitle,
+                    subheadings: subheadings,
+                    htmlBody: blocks.join('\n')
+                };
+            }
+
+            // =================================================================
+            // 3. MUAT DATA DINAMIS DARI 'bab/daftar-bab.json' -> 'bab/*.txt'
+            // =================================================================
+            async function loadAllChapters() {
+                try {
+                    const listResponse = await fetch('bab/daftar-bab.json', { cache: 'no-store' });
+                    if (!listResponse.ok) {
+                        throw new Error('daftar-bab.json tidak ditemukan');
+                    }
+
+                    const fileList = await listResponse.json();
+                    if (!Array.isArray(fileList) || fileList.length === 0) {
+                        throw new Error('Daftar bab kosong');
+                    }
+
+                    const fetched = await Promise.all(
+                        fileList.map(async (fileName, idx) => {
+                            const res = await fetch(`bab/${fileName}`, { cache: 'no-store' });
+                            if (!res.ok) {
+                                throw new Error(`Gagal memuat bab/${fileName}`);
+                            }
+                            const txt = await res.text();
+                            return parseChapterTxt(txt, idx, fileName);
+                        })
+                    );
+
+                    loadedChapters = fetched;
+                    updateSourceBadge(true, fetched.length);
+                } catch (err) {
+                    // Gunakan data fallback bawaan (Bab 1 - Bab 3)
+                    loadedChapters = FALLBACK_CHAPTERS.map((item, idx) =>
+                        parseChapterTxt(item.raw, idx, item.filename)
+                    );
+                    updateSourceBadge(false, loadedChapters.length);
+                }
+
+                renderBook(loadedChapters);
+            }
+
+            function updateSourceBadge(isLiveFolder, totalChapters) {
+                if (!sourceStatusBadge || !sourceStatusText) return;
+                if (isLiveFolder) {
+                    sourceStatusBadge.classList.remove('fallback');
+                    sourceStatusText.textContent = `Terhubung ke Folder bab/ (${totalChapters} Bab Aktif)`;
+                } else {
+                    sourceStatusBadge.classList.add('fallback');
+                    sourceStatusText.textContent = `Mode Pratinjau Bawaan (${totalChapters} Bab Tersedia)`;
+                }
+            }
+
+            // =================================================================
+            // 4. RENDER SAMPUL, DAFTAR ISI, NAVIGASI CEPAT & HALAMAN BAB
+            // =================================================================
+            function renderBook(chapters) {
+                // 4a. Render Kartu Daftar Bagian di Halaman Sampul
+                coverTocGrid.innerHTML = chapters.map((chap, idx) => {
+                    const subPreview = chap.subheadings
+                        .filter(s => s.level === 2)
+                        .map(s => s.text)
+                        .slice(0, 3)
+                        .join(' • ');
+
+                    return `
+                        <a href="#${chap.id}" class="cover-toc-item">
+                            <span class="cover-toc-num">${idx + 1}</span>
+                            <div class="cover-toc-info">
+                                <strong>Bagian ${idx + 1}: ${escapeHtml(chap.title)}</strong>
+                                <span>${escapeHtml(subPreview || chap.subtitle)}</span>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+
+                // 4b. Render Pil Navigasi Cepat di Topbar
+                quickNavBar.innerHTML =
+                    `<a href="#sampul" class="quick-pill" data-nav-target="sampul">Sampul</a>` +
+                    chapters.map((chap, idx) =>
+                        `<a href="#${chap.id}" class="quick-pill" data-nav-target="${chap.id}">Bagian ${idx + 1}</a>`
+                    ).join('');
+
+                // 4c. Render Seluruh Artikel Bab
+                chaptersContainer.innerHTML = chapters.map((chap, idx) => {
+                    const prevHref = idx === 0 ? '#sampul' : `#${chapters[idx - 1].id}`;
+                    const prevLabel = idx === 0 ? '← Halaman Sampul' : `← Bagian ${idx}`;
+                    const nextHref = idx < chapters.length - 1 ? `#${chapters[idx + 1].id}` : '#sampul';
+                    const nextLabel = idx < chapters.length - 1 ? `Lanjut ke Bagian ${idx + 2} →` : 'Kembali ke Sampul ↑';
+
+                    return `
+                        <article id="${chap.id}" class="paper-sheet" data-chapter-article="${chap.id}">
+                            <header class="chapter-header">
+                                <span class="chapter-label">${escapeHtml(chap.subtitle)}</span>
+                                <h2 class="chapter-title">${escapeHtml(chap.title)}</h2>
+                            </header>
+
+                            <div class="chapter-content">
+                                ${chap.htmlBody}
+                            </div>
+
+                            <nav class="chapter-footer-nav" aria-label="Navigasi Bagian ${idx + 1}">
+                                <a href="${prevHref}" class="btn">${prevLabel}</a>
+                                <a href="${nextHref}" class="btn">${nextLabel}</a>
+                            </nav>
+                        </article>
+                    `;
+                }).join('');
+
+                // 4d. Update Ringkasan Kolofon & Laci Daftar Isi
+                if (colophonSummary) {
+                    colophonSummary.innerHTML = `Memuat ${chapters.length} Bagian Pembahasan • <em>Wallahu a’lam bish-shawab.</em>`;
+                }
+                if (tocChapterCount) {
+                    tocChapterCount.textContent = `${chapters.length} Bab`;
+                }
+
+                renderTocDrawer(chapters, '');
+                setupScrollSpy();
+                updateReadingProgress();
+            }
+
+            // =================================================================
+            // 5. RENDER & FILTER PENCARIAN LACI DAFTAR ISI (TOC)
+            // =================================================================
+            function renderTocDrawer(chapters, keyword) {
+                const q = keyword.trim().toLowerCase();
+
+                let html = `
+                    <div class="toc-group">
+                        <a href="#sampul" class="toc-group-title" onclick="toggleDrawer(false)">Halaman Sampul E-Book</a>
+                    </div>
+                `;
+
+                let matchCount = 0;
+
+                chapters.forEach((chap, idx) => {
+                    const fullTitle = `Bagian ${idx + 1}: ${chap.title}`;
+                    const titleMatch = !q || fullTitle.toLowerCase().includes(q) || chap.subtitle.toLowerCase().includes(q);
+                    const matchingSubs = chap.subheadings.filter(sub =>
+                        !q || sub.text.toLowerCase().includes(q)
+                    );
+
+                    if (titleMatch || matchingSubs.length > 0) {
+                        matchCount++;
+                        const subsToShow = titleMatch && matchingSubs.length === 0 ? chap.subheadings : matchingSubs;
+
+                        const subListHtml = subsToShow.length > 0
+                            ? `<ul class="toc-list">` +
+                              subsToShow.map(sub => {
+                                  const indentStyle = sub.level === 3 ? ' style="padding-left: 0.75rem; font-size: 0.76rem;"' : '';
+                                  return `<li><a href="#${sub.id}"${indentStyle} onclick="toggleDrawer(false)">${escapeHtml(sub.text)}</a></li>`;
+                              }).join('') +
+                              `</ul>`
+                            : '';
+
+                        html += `
+                            <div class="toc-group">
+                                <a href="#${chap.id}" class="toc-group-title" onclick="toggleDrawer(false)">
+                                    ${escapeHtml(fullTitle)}
+                                </a>
+                                ${subListHtml}
+                            </div>
+                        `;
+                    }
+                });
+
+                if (matchCount === 0 && q) {
+                    html += `<p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 1rem 0;">Tidak ditemukan topik yang cocok dengan "<strong>${escapeHtml(keyword)}</strong>".</p>`;
+                }
+
+                tocBody.innerHTML = html;
+            }
+
+            if (tocSearchInput) {
+                tocSearchInput.addEventListener('input', function (e) {
+                    renderTocDrawer(loadedChapters, e.target.value);
+                });
+            }
+
+            // =================================================================
+            // 6. KONTROL UI: DRAWER, TEMA, UKURAN HURUF, PROGRES & SCROLL SPY
+            // =================================================================
+            window.toggleDrawer = function (forceState) {
+                const isOpen = typeof forceState === 'boolean'
+                    ? forceState
+                    : !tocDrawer.classList.contains('open');
+
+                tocDrawer.classList.toggle('open', isOpen);
+                drawerBackdrop.classList.toggle('open', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+
+                if (isOpen && tocSearchInput) {
+                    setTimeout(() => tocSearchInput.focus(), 120);
+                }
+            };
+
+            if (openTocBtn) {
+                openTocBtn.addEventListener('click', function () {
+                    toggleDrawer(true);
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && tocDrawer.classList.contains('open')) {
+                    toggleDrawer(false);
+                }
+            });
+
+            window.setTheme = function (themeName) {
+                if (themeName === 'light') {
+                    root.removeAttribute('data-theme');
+                } else {
+                    root.setAttribute('data-theme', themeName);
+                }
+
+                document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+                });
+
+                try {
+                    localStorage.setItem('ruwayfi_ebook_theme', themeName);
+                } catch (err) {}
+            };
+
+            window.setFontScale = function (scaleVal) {
+                root.style.setProperty('--reader-scale', scaleVal);
+                document.querySelectorAll('[data-size-btn]').forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.getAttribute('data-size-btn')) === scaleVal);
+                });
+
+                try {
+                    localStorage.setItem('ruwayfi_ebook_scale', String(scaleVal));
+                } catch (err) {}
+            };
+
+            function updateReadingProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                if (progressBar) {
+                    progressBar.style.width = percent + '%';
+                }
+            }
+
+            function setupScrollSpy() {
+                const targets = [document.getElementById('sampul'), ...document.querySelectorAll('[data-chapter-article]')].filter(Boolean);
+                if (!('IntersectionObserver' in window) || targets.length === 0) return;
+
+                const observer = new IntersectionObserver(
+                    entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const id = entry.target.id;
+                                document.querySelectorAll('.quick-pill').forEach(pill => {
+                                    pill.classList.toggle('active-pill', pill.getAttribute('data-nav-target') === id);
+                                });
+                            }
+                        });
+                    },
+                    { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 }
+                );
+
+                targets.forEach(el => observer.observe(el));
+            }
+
+            window.addEventListener('scroll', updateReadingProgress, { passive: true });
+            window.addEventListener('resize', updateReadingProgress, { passive: true });
+
+            // Pulihkan preferensi tema & ukuran huruf tersimpan
+            try {
+                const savedTheme = localStorage.getItem('ruwayfi_ebook_theme');
+                if (savedTheme && ['light', 'sepia', 'dark'].includes(savedTheme)) {
+                    setTheme(savedTheme);
+                }
+                const savedScale = Number(localStorage.getItem('ruwayfi_ebook_scale'));
+                if ([0.9, 1, 1.14, 1.28].includes(savedScale)) {
+                    setFontScale(savedScale);
+                }
+            } catch (err) {}
+
+            // Jalankan pemuatan bab
+            loadAllChapters();
+        })();
+    </script>
+</body>
+  </html>
